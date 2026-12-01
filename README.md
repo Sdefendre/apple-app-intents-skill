@@ -8,7 +8,7 @@ A free, open-source [Agent Skill](https://agentskills.io/specification) for Clau
 
 **MIT licensed.** Free to use, modify, redistribute, and use in commercial projects. No subscription, API key, hosted service, telemetry, or paid dependency is required to use the skill. Your chosen agent and Apple's development/distribution services have their own requirements.
 
-Built by Steve Defendre at [Defendre Solutions](https://defendresolutions.com).
+Built by Steve Defendre at [DefendreSolutions](https://defendresolutions.com).
 
 ## Install
 
@@ -82,8 +82,40 @@ An agent can read the skill on any platform. Building iOS apps requires macOS an
 | [Evaluation prompts](evals/README.md) | Realistic tasks for testing agent behavior |
 | [Contributing](CONTRIBUTING.md) | Improve the skill, examples, and evidence |
 
-## License and attribution
+## Project structure
+
+```text
+apple-app-intents-skill/
+├── skills/apple-app-intents/   # The distributable skill: SKILL.md, references/, FieldNotes sample, doctor.py
+├── docs/                       # Installation, research, sources, validation, website notes
+├── evals/                      # Evaluation prompts, fixtures, and recorded results
+├── site/                       # Landing page served by GitHub Pages
+├── scripts/                    # install.py, validate.py, check_apple_links.py
+├── tests/                      # Unit tests for the repository tooling
+└── .github/workflows/          # CI, Pages deploy, and developer link checks
+```
+
+## Verify
+
+These are the checks CI runs on every push and pull request:
+
+```sh
+python3 scripts/validate.py
+python3 -m unittest discover -s tests -v
+```
+
+`python3 scripts/check_apple_links.py` inspects Apple documentation links and needs network access. The FieldNotes example builds separately; the commands live in its [README](skills/apple-app-intents/assets/FieldNotes/README.md).
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the evidence and citation rules, then run the two commands above before opening a PR. Small focused changes with reproducible verification are the easiest to review.
+
+## License
+
+[MIT](LICENSE) © Steve Defendre
 
 Created by **Steve Defendre**. This repository's original code and documentation are released under the [MIT License](LICENSE), including commercial use. Keep the license notice when redistributing substantial portions.
+
+## Attribution
 
 Apple, Siri, Swift, and Xcode belong to their respective owners. This is an independent community project, not endorsed by Apple, OpenAI, Anthropic, OpenClaw, or Matthew Cassinelli. Linked videos, transcripts, articles, and Apple sample code remain under their original licenses. This repository does not relicense or mirror those works.
