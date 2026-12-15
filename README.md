@@ -97,14 +97,14 @@ apple-app-intents-skill/
 
 ## Verify
 
-These are the checks CI runs on every push and pull request:
+Use Python 3.12 to match the skill validation job in [CI](.github/workflows/ci.yml). From the repository root, run:
 
 ```sh
 python3 scripts/validate.py
 python3 -m unittest discover -s tests -v
 ```
 
-`python3 scripts/check_apple_links.py` inspects Apple documentation links and needs network access. The FieldNotes example builds separately; the commands live in its [README](skills/apple-app-intents/assets/FieldNotes/README.md).
+`python3 scripts/check_apple_links.py` inspects Apple documentation links and needs network access. CI also builds and tests the FieldNotes example in separate Xcode jobs, including the Siri preview configuration. The local commands live in the [FieldNotes README](skills/apple-app-intents/assets/FieldNotes/README.md).
 
 ## Contributing
 
